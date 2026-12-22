@@ -17,23 +17,28 @@ export const A: AnchorComponent = ({ children, href, ...linkProps }) => {
     sx: { "> img + svg": { display: "none" } },
   };
 
+  let to = href;
+
   try {
     if (href && href.startsWith("http")) {
       // new URL() throws if the url is invalid
-      const hostname = new URL(href).hostname;
+      const url = new URL(href);
 
-      if (hostname !== window.location.hostname) {
+      if (url.hostname !== window.location.hostname) {
         return (
           <ExternalLink href={href} {...sharedProps} {...linkProps}>
             {children}
           </ExternalLink>
         );
       }
+
+      // NavLink resolves a full URL relative to the current route, so pass only the path
+      to = url.pathname + url.search + url.hash;
     }
   } catch {}
 
   return (
-    <NavLink to={href} {...sharedProps} {...linkProps}>
+    <NavLink to={to} {...sharedProps} {...linkProps}>
       {children}
     </NavLink>
   );
