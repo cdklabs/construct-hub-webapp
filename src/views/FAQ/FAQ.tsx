@@ -40,8 +40,8 @@ export const FAQPage: FunctionComponent = () => (
               Construct Hub is a place to discover CDK constructs &mdash; a
               central destination for discovering and sharing cloud application
               design patterns and reference architectures defined for the AWS
-              CDK, CDK for Kubernetes (CDK8s), CDK for Terraform (CDKTF) and
-              other construct-based tools.
+              CDK, CDK for Kubernetes (CDK8s), CDK Terrain (CDKTN), CDK for
+              Terraform (CDKTF) and other construct-based tools.
             </p>
           </FAQItem>
 
@@ -81,9 +81,9 @@ export const FAQPage: FunctionComponent = () => (
               <FAQLink href="https://cdk8s.io/docs/latest/getting-started/">
                 CDK8s command-line tool
               </FAQLink>{" "}
-              and for CDKTF install the{" "}
-              <FAQLink href="https://learn.hashicorp.com/tutorials/terraform/cdktf-install">
-                CDKTF command-line tool.
+              and for CDKTN install the{" "}
+              <FAQLink href="https://cdktn.io/docs/tutorials/install">
+                CDKTN command-line tool.
               </FAQLink>
             </Text>
             <Text>
@@ -92,8 +92,8 @@ export const FAQPage: FunctionComponent = () => (
               manifests.
             </Text>
             <Text>
-              The CDKTF CLI requires having Terraform, Node, Yarn and Docker
-              installed.
+              The CDKTN CLI requires having Node and either Terraform or
+              OpenTofu installed.
             </Text>
             <Text>
               Some construct libraries’ documentation may include additional
@@ -131,9 +131,9 @@ export const FAQPage: FunctionComponent = () => (
           <FAQItem question="Which CDK types are available on the Construct Hub?">
             <Text>
               Construct Hub currently has constructs for the CDK for
-              CloudFormation (AWS CDK), CDK for Kubernetes (CDK8s) and CDK for
-              Terraform (CDKTF). We are open to adding other construct-based
-              tools as they evolve.
+              CloudFormation (AWS CDK), CDK for Kubernetes (CDK8s), CDK Terrain
+              (CDKTN) and CDK for Terraform (CDKTF, archived). We are open to
+              adding other construct-based tools as they evolve.
             </Text>
           </FAQItem>
 
@@ -165,17 +165,34 @@ export const FAQPage: FunctionComponent = () => (
             </Text>
           </FAQItem>
 
+          <FAQItem question="What is CDK Terrain (CDKTN)?">
+            <Text>
+              CDK Terrain (CDKTN) is the community-maintained fork of CDK for
+              Terraform (CDKTF). It allows you to define infrastructure using a
+              familiar programming language such as TypeScript, Python, Java, C#
+              or Go, and to deploy it with Terraform or OpenTofu. See{" "}
+              <FAQLink href="https://cdktn.io">CDK Terrain</FAQLink> for more
+              information.
+            </Text>
+          </FAQItem>
+
           <FAQItem question="What is CDK for Terraform (CDKTF)?">
             <Text>
-              The community preview of the Cloud Development Kit for Terraform
-              (CDKTF) allows you to define infrastructure using a familiar
-              programming language such as TypeScript, Python, or Go, while
-              leveraging the hundreds of providers and thousands of module
-              definitions provided by Terraform and the Terraform ecosystem. See{" "}
-              <FAQLink href="https://learn.hashicorp.com/tutorials/terraform/cdktf">
-                CDK for Terraform
+              The Cloud Development Kit for Terraform (CDKTF) allows you to
+              define infrastructure using a familiar programming language and
+              deploy it with Terraform. HashiCorp{" "}
+              <FAQLink href="https://github.com/hashicorp/terraform-cdk">
+                ended its development on December 10, 2025
+              </FAQLink>
+              . CDKTF packages remain available on Construct Hub.
+            </Text>
+            <Text>
+              CDKTF packages depend on <code>cdktf</code> and are not guaranteed
+              to work with CDK Terrain. See the{" "}
+              <FAQLink href="https://cdktn.io/docs/release/upgrade-guide-v0-22">
+                CDK Terrain migration guide
               </FAQLink>{" "}
-              for more information.
+              for details.
             </Text>
           </FAQItem>
 
@@ -237,7 +254,7 @@ export const FAQPage: FunctionComponent = () => (
               Construct Hub includes publicly-available constructs that are
               JSII-compatible and that were published to the npm Registry under
               Apache, BSD, EPL, MPL-2.0, ISC and CDDL or MIT open source
-              licenses and with a CDK keyword: aws-cdk, cdk8s, or cdktf. If you
+              licenses and with a CDK keyword: aws-cdk, cdk8s, or cdktn. If you
               believe your package qualifies, but it still does not appear in
               Construct Hub, please raise an issue{" "}
               <FAQLink href={`${CONSTRUCT_HUB_REPO_URL}/issues/new`}>

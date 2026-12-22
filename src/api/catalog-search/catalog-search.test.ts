@@ -2,6 +2,7 @@ import { CatalogSearchAPI } from "./catalog-search";
 import { CatalogSearchSort } from "./constants";
 import catalogFixture from "../../__fixtures__/catalog.json";
 import statsFixture from "../../__fixtures__/stats.json";
+import { CDKType } from "../../constants/constructs";
 import { Language } from "../../constants/languages";
 import { CatalogPackage } from "../package/packages";
 import { PackageStats } from "../stats";
@@ -36,6 +37,32 @@ describe("CatalogSearchAPI", () => {
     );
 
     expect(detectedCount).toEqual(cdkFrameWorkCount);
+  });
+
+  it("counts and filters CDKTN packages separately from CDKTF", () => {
+    const [template] = catalogFixture.packages as CatalogPackage[];
+    const pkg = (name: string, framework: CDKType): CatalogPackage => ({
+      ...template,
+      name,
+      metadata: {
+        ...template.metadata,
+        constructFramework: undefined,
+        constructFrameworks: [{ name: framework, majorVersion: 0 }],
+      },
+    });
+    const api = new CatalogSearchAPI(
+      [pkg("for-cdktn", CDKType.cdktn), pkg("for-cdktf", CDKType.cdktf)],
+      statsFixture as PackageStats
+    );
+
+    for (const cdkType of [CDKType.cdktn, CDKType.cdktf]) {
+      expect(api.constructFrameworks[cdkType]).toEqual({
+        majorVersions: [0],
+        pkgCount: 1,
+      });
+      const results = [...api.search({ filters: { cdkType } }).values()];
+      expect(results.map(({ name }) => name)).toEqual([`for-${cdkType}`]);
+    }
   });
 
   it("Returns de-duplicated results for empty search query", () => {
