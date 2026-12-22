@@ -32,7 +32,7 @@ export const A: AnchorComponent = ({ children, href, ...linkProps }) => {
         );
       }
 
-      // NavLink resolves a full URL relative to the current route, so pass only the path
+      // NavLink would resolve the full URL against the current route
       to = url.pathname + url.search + url.hash;
     }
   } catch {}
