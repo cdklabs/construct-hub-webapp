@@ -3,9 +3,7 @@ import { CDKType } from "../constants/constructs";
 import { Language } from "../constants/languages";
 import { ROUTES, QUERY_PARAMS } from "../constants/url";
 
-const gitSSHRegex = new RegExp(
-  /git@github\.com:([a-zA-Z-]+)+\/?([a-zA-Z-]+)*(\.git)?/
-);
+const gitSSHRegex = /^git@github\.com:([^/]+)\/(.+?)(?:\.git)?\/?$/;
 
 export const getRepoUrlAndHost = (
   repoUrl: string

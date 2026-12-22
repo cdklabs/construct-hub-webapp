@@ -22,11 +22,44 @@ describe("getRepoUrlAndHost", () => {
     expect(result.url).toEqual("https://github.com/foo/bar");
   });
 
+  it("returns the repo url for git ssh urls with a .git suffix", () => {
+    const result = getRepoUrlAndHost("git@github.com:foo/bar.git")!;
+    expect(result.hostname).toEqual("github.com");
+    expect(result.url).toEqual("https://github.com/foo/bar");
+  });
+
+  it("handles ssh urls whose owner or repo has digits, underscores or dots", () => {
+    const withSuffix = getRepoUrlAndHost(
+      "git@github.com:cdk8s-team/cdk8s-image.git"
+    )!;
+    expect(withSuffix.url).toEqual("https://github.com/cdk8s-team/cdk8s-image");
+
+    const withDigitsAndUnderscores = getRepoUrlAndHost(
+      "git@github.com:owner_2/repo_3.git"
+    )!;
+    expect(withDigitsAndUnderscores.url).toEqual(
+      "https://github.com/owner_2/repo_3"
+    );
+
+    const withDots = getRepoUrlAndHost("git@github.com:foo/foo.github.io.git")!;
+    expect(withDots.url).toEqual("https://github.com/foo/foo.github.io");
+
+    const withDotsNoSuffix = getRepoUrlAndHost(
+      "git@github.com:foo/foo.github.io"
+    )!;
+    expect(withDotsNoSuffix.url).toEqual(
+      "https://github.com/foo/foo.github.io"
+    );
+  });
+
   it("returns undefined for invalid urls", () => {
     [
       "://github.com/foo/bar",
       "git@github.com/foo/bar",
       "github/foo/bar",
+      "git@github.com:foo",
+      "git@github.com:foo/",
+      "git@gitlab.com:foo/bar.git",
     ].forEach((url) => {
       expect(getRepoUrlAndHost(url)).toBeUndefined();
     });

@@ -7,6 +7,7 @@ import testIds from "./testIds";
 import { ExternalLink } from "../../components/ExternalLink";
 import { CONSTRUCT_HUB_REPO_URL } from "../../constants/links";
 import { GithubIcon } from "../../icons/GithubIcon";
+import { getRepoUrlAndHost } from "../../util/url";
 
 const iconProps = {
   h: 6,
@@ -34,13 +35,15 @@ export const FeedbackLinks: FunctionComponent = () => {
 
   let repoUrl = undefined;
 
-  if (repo.type === "git") {
-    repoUrl = repo.url?.endsWith(".git")
-      ? repo.url.replace(".git", "")
-      : repo.url;
+  if (repo.type === "git" && repo.url) {
+    repoUrl = getRepoUrlAndHost(repo.url)?.url;
 
-    if (repoUrl.endsWith("/")) {
-      repoUrl = repoUrl.slice(0, repoUrl.length - 1);
+    if (repoUrl?.endsWith("/")) {
+      repoUrl = repoUrl.slice(0, -1);
+    }
+
+    if (repoUrl?.endsWith(".git")) {
+      repoUrl = repoUrl.slice(0, -".git".length);
     }
   }
 
