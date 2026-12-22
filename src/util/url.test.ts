@@ -28,6 +28,18 @@ describe("getRepoUrlAndHost", () => {
     expect(result.url).toEqual("https://github.com/foo/bar");
   });
 
+  it("returns the repo url for ssh:// and git+ssh:// urls", () => {
+    for (const repoUrl of [
+      "git+ssh://git@github.com:foo/bar.git",
+      "ssh://git@github.com:foo/bar.git",
+      "ssh://git@github.com/foo/bar.git",
+    ]) {
+      expect(getRepoUrlAndHost(repoUrl)?.url).toEqual(
+        "https://github.com/foo/bar"
+      );
+    }
+  });
+
   it("handles ssh urls whose owner or repo has digits, underscores or dots", () => {
     const withSuffix = getRepoUrlAndHost(
       "git@github.com:cdk8s-team/cdk8s-image.git"
