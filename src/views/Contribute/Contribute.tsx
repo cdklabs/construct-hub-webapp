@@ -28,7 +28,7 @@ export const Contribute: FunctionComponent = () => (
             <FAQLink href="https://www.npmjs.com/">npm Registry</FAQLink> under
             Apache, BSD, EPL, MPL-2.0, ISC and CDDL or MIT open source licenses
             and annotated with a keyword recognized by Construct Hub (awscdk,
-            cdk8s, or cdktf).
+            cdk8s, or cdktn).
           </Text>
 
           <Text>
@@ -232,7 +232,7 @@ export const Contribute: FunctionComponent = () => (
             Construct Hub includes publicly-available constructs that are
             JSII-compatible and that were published to the npm Registry with a
             permissive open-source license and a CDK keyword: aws-cdk, cdk8s, or
-            cdktf. If you believe your package qualifies, but it does not appear
+            cdktn. If you believe your package qualifies, but it does not appear
             in Construct Hub, please check the following:
           </Text>
           <UnorderedList sx={{ li: { my: 4 } }}>
