@@ -233,6 +233,16 @@ describe("Catalog Search Utils", () => {
       expect(result.get(CDKType.cdktf)).toEqual(undefined);
     });
 
+    it("maps CDKTN and CDKTF as separate frameworks", () => {
+      const result = mapConstructFrameworks({
+        ...baseMetadata,
+        constructFrameworks: [{ name: CDKType.cdktn, majorVersion: 0 }],
+      });
+
+      expect(result.get(CDKType.cdktn)).toEqual(0);
+      expect(result.get(CDKType.cdktf)).toEqual(undefined);
+    });
+
     it("supports deprecated constructFramework property", () => {
       const metadata = { ...baseMetadata, constructFramework };
       const result = mapConstructFrameworks(metadata);

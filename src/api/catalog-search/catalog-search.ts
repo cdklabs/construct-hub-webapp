@@ -55,6 +55,7 @@ export interface ExtendedCatalogPackage extends CatalogPackage {
 
 export interface CatalogConstructFrameworks {
   [CDKType.awscdk]: CatalogConstructFrameworkMeta;
+  [CDKType.cdktn]: CatalogConstructFrameworkMeta;
   [CDKType.cdktf]: CatalogConstructFrameworkMeta;
   [CDKType.cdk8s]: CatalogConstructFrameworkMeta;
 }
@@ -390,6 +391,10 @@ export class CatalogSearchAPI {
           pkgCount: 0,
         },
         [CDKType.cdk8s]: {
+          majorVersions: [],
+          pkgCount: 0,
+        },
+        [CDKType.cdktn]: {
           majorVersions: [],
           pkgCount: 0,
         },

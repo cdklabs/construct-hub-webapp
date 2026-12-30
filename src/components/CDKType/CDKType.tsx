@@ -45,6 +45,7 @@ export interface CDKTypeBadgeProps extends BadgeProps {
 const badgeColorMap = {
   [CDKType.awscdk]: "#CF4A02",
   [CDKType.cdk8s]: "#005797",
+  [CDKType.cdktn]: "#0F766E",
   [CDKType.cdktf]: "#5C4EE5",
 };
 

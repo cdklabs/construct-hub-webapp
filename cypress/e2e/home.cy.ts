@@ -64,9 +64,12 @@ describe("Home (Redesign / WIP)", () => {
         .first()
         .within(() => {
           cy.getByDataTest(home.infoSectionIcon).each((el, index) => {
-            const cdkType = [CDKType.awscdk, CDKType.cdk8s, CDKType.cdktf][
-              index
-            ];
+            const cdkType = [
+              CDKType.awscdk,
+              CDKType.cdk8s,
+              CDKType.cdktn,
+              CDKType.cdktf,
+            ][index];
 
             cy.wrap(el)
               .should("have.text", CDKTYPE_RENDER_MAP[cdkType].name)

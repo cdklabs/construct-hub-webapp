@@ -10,7 +10,8 @@ export const Search: FunctionComponent = () => {
     <Page
       meta={{
         title: "Search - Construct Hub",
-        description: "Search Construct Libraries for AWS CDK, CDK8s, and CDKTF",
+        description:
+          "Search Construct Libraries for AWS CDK, CDK8s, CDKTN, and CDKTF",
       }}
       pageName="search"
     >

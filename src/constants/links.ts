@@ -41,7 +41,19 @@ export const DOCUMENTATION: IMenuItems = [
     ],
   },
   {
-    display: "CDK for Terraform",
+    display: "CDK Terrain",
+    links: [
+      { display: "Home", url: "https://cdktn.io" },
+      { display: "Documentation", url: "https://cdktn.io/docs" },
+      { display: "Tutorials", url: "https://cdktn.io/docs/tutorials/install" },
+      {
+        display: "Migrate from CDKTF",
+        url: "https://cdktn.io/docs/release/upgrade-guide-v0-22",
+      },
+    ],
+  },
+  {
+    display: "CDK for Terraform (archived)",
     links: [
       {
         display: "Getting Started",

@@ -80,7 +80,7 @@ export const CDKFilter: FunctionComponent = () => {
     <>
       <RadioFilter
         data-testid={testIds.cdkTypeFilter}
-        hint="Choose the right CDK for your IaC technology: AWS CDK for AWS CloudFormation, CDKTF for Terraform, or CDK8s for Kubernetes."
+        hint="Choose the right CDK for your IaC technology: AWS CDK for AWS CloudFormation, CDKTN for Terraform and OpenTofu, or CDK8s for Kubernetes. CDKTF is archived; its packages may not work with CDKTN."
         name="CDK Type"
         onValueChange={onCdkTypeChange}
         options={[
